@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bike Racing Registration 🏍️</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="racing-bg">
+    <div class="road"></div>
+    <div class="road-lines">
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+    </div>
+  </div>
+
+  <!-- Animated Bikes -->
+  <div class="bike bike-1">🏍️</div>
+  <div class="bike bike-2">🏍️</div>
+  <div class="bike bike-3">🏍️</div>
+
+  <!-- Smoke/Speed Effects -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" data-tab="register">📝 Register</button>
+    <button class="tab-btn" data-tab="dashboard">📊 Dashboard</button>
+  </div>
+
+  <!-- Registration Form -->
+  <div class="form-container tab-content active" id="register">
+    <div class="form-header">
+      <h1>🏁 BIKE RACING CHAMPIONSHIP 2026</h1>
+      <p class="tagline">Join the Ultimate Speed Battle!</p>
+    </div>
+
+    <form id="registrationForm" class="racing-form">
+      <input type="hidden" id="editId" value="">
+      
+      <div class="form-row">
+        <div class="input-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" required placeholder="Enter your first name">
+        </div>
+        <div class="input-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" required placeholder="Enter your last name">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+      </div>
+
+      <div class="form-row">
+        <div class="input-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 000-0000">
+        </div>
+        <div class="input-group">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" required min="18" max="65" placeholder="18">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="bikeModel">Bike Model</label>
+        <input type="text" id="bikeModel" name="bikeModel" required placeholder="e.g., Yamaha R1, Ducati Panigale">
+      </div>
+
+      <div class="input-group">
+        <label for="experience">Racing Experience</label>
+        <select id="experience" name="experience" required>
+          <option value="">Select your experience level</option>
+          <option value="beginner">Beginner (0-1 years)</option>
+          <option value="intermediate">Intermediate (1-3 years)</option>
+          <option value="advanced">Advanced (3-5 years)</option>
+          <option value="professional">Professional (5+ years)</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="category">Race Category</label>
+        <select id="category" name="category" required>
+          <option value="">Choose race category</option>
+          <option value="amateur">Amateur Class</option>
+          <option value="semi-pro">Semi-Professional</option>
+          <option value="pro">Professional</option>
+          <option value="veteran">Veteran (40+)</option>
+        </select>
+      </div>
+
+      <div class="input-group checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="terms" name="terms" required>
+          <span>I agree to the racing rules, terms & conditions, and liability waiver</span>
+        </label>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="btn-text">🏁 REGISTER NOW</span>
+          <span class="btn-effect"></span>
+        </button>
+        <button type="button" class="cancel-btn" id="cancelBtn" style="display: none;">
+          ❌ Cancel Edit
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="form-container tab-content" id="dashboard">
+    <div class="form-header">
+      <h1>📊 RACER DASHBOARD</h1>
+      <p class="tagline">Manage All Registrations</p>
+    </div>
+
+    <div class="dashboard-container">
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Search by name or email..." />
+        <button id="refreshBtn" class="refresh-btn">🔄 Refresh</button>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <h3 id="totalRacers">0</h3>
+            <p>Total Racers</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-info">
+            <h3 id="proRacers">0</h3>
+            <p>Professional</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-info">
+            <h3 id="amateurRacers">0</h3>
+            <p>Amateur</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registrations Table -->
+      <div class="table-container">
+        <table class="racers-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Bike</th>
+              <th>Experience</th>
+              <th>Category</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="racersTableBody">
+            <tr>
+              <td colspan="8" class="no-data">No registrations yet. Be the first to register! 🏁</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Message -->
+  <div id="successMessage" class="success-message">
+    <div class="success-content">
+      <div class="checkmark">✓</div>
+      <h2 id="successTitle">Success!</h2>
+      <p id="successText">Operation completed successfully!</p>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <h2>⚠️ Confirm Delete</h2>
+      <p>Are you sure you want to delete this registration?</p>
+      <p class="modal-detail" id="deleteDetail"></p>
+      <div class="modal-buttons">
+        <button class="modal-btn cancel-modal-btn" id="cancelDelete">Cancel</button>
+        <button class="modal-btn delete-modal-btn" id="confirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

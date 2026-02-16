@@ -1,0 +1,20 @@
+{
+  "name": "new-folder",
+  "version": "1.0.0",
+  "description": "Hello this is node js project",
+  "main": "app.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "Sunit",
+    "Sah"
+  ],
+  "author": "Sunderland",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
