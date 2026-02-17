@@ -1,17 +1,12 @@
 {
-  "name": "new-folder",
+  "name": "moto-rush-registration",
   "version": "1.0.0",
-  "description": "Hello this is node js project",
+  "description": "Bike Racing Registration App",
   "main": "app.js",
   "type": "commonjs",
   "scripts": {
-    "start": "node app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js"
   },
-  "keywords": [
-    "Sunit",
-    "Sah"
-  ],
   "author": "Sunderland",
   "license": "ISC",
   "dependencies": {

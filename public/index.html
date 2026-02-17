@@ -3,209 +3,261 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bike Racing Registration 🏍️</title>
+  <title>🏍️ MOTO RUSH — Race Registration</title>
   <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <!-- Animated Background -->
-  <div class="racing-bg">
-    <div class="road"></div>
-    <div class="road-lines">
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
-      <div class="line"></div>
+
+  <!-- Road Animation -->
+  <div class="road-container">
+    <div class="road">
+      <div class="road-line"></div>
+    </div>
+    <div class="speed-lines" id="speedLines"></div>
+    <div class="bike-track">
+      <div class="bike" id="bike">
+        <svg viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg" width="120" height="60">
+          <!-- Rear wheel -->
+          <circle cx="25" cy="45" r="14" stroke="#ff3c00" stroke-width="3" fill="none"/>
+          <circle cx="25" cy="45" r="5" fill="#ff3c00"/>
+          <!-- Front wheel -->
+          <circle cx="95" cy="45" r="14" stroke="#ff3c00" stroke-width="3" fill="none"/>
+          <circle cx="95" cy="45" r="5" fill="#ff3c00"/>
+          <!-- Body -->
+          <path d="M30 45 L38 20 L62 18 L80 20 L90 32 L90 45" stroke="#fff" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+          <!-- Fairing -->
+          <path d="M62 18 L85 14 L95 32 L80 20 Z" fill="#ff3c00" stroke="#ff3c00" stroke-width="1"/>
+          <!-- Seat/tank -->
+          <path d="M38 20 L62 18 L60 28 L38 30 Z" fill="#222" stroke="#555" stroke-width="1"/>
+          <!-- Rider silhouette -->
+          <ellipse cx="52" cy="16" rx="7" ry="9" fill="#1a1a1a" stroke="#888" stroke-width="1"/>
+          <path d="M46 22 L38 30 M58 22 L80 18" stroke="#888" stroke-width="2" stroke-linecap="round"/>
+          <!-- Exhaust flame -->
+          <path d="M30 42 Q18 38 10 44 Q18 46 30 44Z" fill="#ff6a00" opacity="0.85">
+            <animate attributeName="d" values="M30 42 Q18 38 10 44 Q18 46 30 44Z;M30 42 Q14 36 6 43 Q14 48 30 44Z;M30 42 Q18 38 10 44 Q18 46 30 44Z" dur="0.12s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.85;0.5;0.85" dur="0.12s" repeatCount="indefinite"/>
+          </path>
+          <path d="M30 42 Q16 40 8 44 Q16 45 30 43Z" fill="#ffcc00" opacity="0.6">
+            <animate attributeName="d" values="M30 42 Q16 40 8 44 Q16 45 30 43Z;M30 42 Q12 38 4 43 Q12 46 30 43Z;M30 42 Q16 40 8 44 Q16 45 30 43Z" dur="0.1s" repeatCount="indefinite"/>
+          </path>
+        </svg>
+        <div class="wheel-spin rear"></div>
+        <div class="wheel-spin front"></div>
+      </div>
     </div>
   </div>
 
-  <!-- Animated Bikes -->
-  <div class="bike bike-1">🏍️</div>
-  <div class="bike bike-2">🏍️</div>
-  <div class="bike bike-3">🏍️</div>
+  <!-- Main Content -->
+  <div class="page-wrapper">
+    <header class="site-header">
+      <div class="header-flag left"></div>
+      <div class="header-center">
+        <span class="logo-tag">MOTO</span>
+        <span class="logo-rush">RUSH</span>
+        <span class="year-badge">2025</span>
+      </div>
+      <div class="header-flag right"></div>
+    </header>
 
-  <!-- Smoke/Speed Effects -->
-  <div class="particles">
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-  </div>
-
-  <!-- Navigation Tabs -->
-  <div class="nav-tabs">
-    <button class="tab-btn active" data-tab="register">📝 Register</button>
-    <button class="tab-btn" data-tab="dashboard">📊 Dashboard</button>
-  </div>
-
-  <!-- Registration Form -->
-  <div class="form-container tab-content active" id="register">
-    <div class="form-header">
-      <h1>🏁 BIKE RACING CHAMPIONSHIP 2026</h1>
-      <p class="tagline">Join the Ultimate Speed Battle!</p>
-    </div>
-
-    <form id="registrationForm" class="racing-form">
-      <input type="hidden" id="editId" value="">
-      
-      <div class="form-row">
-        <div class="input-group">
-          <label for="firstName">First Name</label>
-          <input type="text" id="firstName" name="firstName" required placeholder="Enter your first name">
+    <main class="main-container">
+      <div class="form-panel">
+        <div class="form-title-bar">
+          <div class="blinking-dot"></div>
+          <h2 class="form-title">RACE REGISTRATION</h2>
+          <div class="blinking-dot"></div>
         </div>
-        <div class="input-group">
-          <label for="lastName">Last Name</label>
-          <input type="text" id="lastName" name="lastName" required placeholder="Enter your last name">
-        </div>
-      </div>
+        <p class="form-subtitle">Fill in your details to compete in the ultimate championship</p>
 
-      <div class="input-group">
-        <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
-      </div>
+        <form id="raceForm" class="race-form" novalidate>
 
-      <div class="form-row">
-        <div class="input-group">
-          <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 000-0000">
-        </div>
-        <div class="input-group">
-          <label for="age">Age</label>
-          <input type="number" id="age" name="age" required min="18" max="65" placeholder="18">
-        </div>
-      </div>
+          <div class="form-section-label">— PERSONAL INFO —</div>
 
-      <div class="input-group">
-        <label for="bikeModel">Bike Model</label>
-        <input type="text" id="bikeModel" name="bikeModel" required placeholder="e.g., Yamaha R1, Ducati Panigale">
-      </div>
+          <div class="form-row two-col">
+            <div class="input-group">
+              <label>FIRST NAME</label>
+              <input type="text" name="firstName" placeholder="John" required autocomplete="off"/>
+              <span class="input-line"></span>
+            </div>
+            <div class="input-group">
+              <label>LAST NAME</label>
+              <input type="text" name="lastName" placeholder="Rider" required autocomplete="off"/>
+              <span class="input-line"></span>
+            </div>
+          </div>
 
-      <div class="input-group">
-        <label for="experience">Racing Experience</label>
-        <select id="experience" name="experience" required>
-          <option value="">Select your experience level</option>
-          <option value="beginner">Beginner (0-1 years)</option>
-          <option value="intermediate">Intermediate (1-3 years)</option>
-          <option value="advanced">Advanced (3-5 years)</option>
-          <option value="professional">Professional (5+ years)</option>
-        </select>
-      </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label>EMAIL ADDRESS</label>
+              <input type="email" name="email" placeholder="you@racing.com" required autocomplete="off"/>
+              <span class="input-line"></span>
+            </div>
+          </div>
 
-      <div class="input-group">
-        <label for="category">Race Category</label>
-        <select id="category" name="category" required>
-          <option value="">Choose race category</option>
-          <option value="amateur">Amateur Class</option>
-          <option value="semi-pro">Semi-Professional</option>
-          <option value="pro">Professional</option>
-          <option value="veteran">Veteran (40+)</option>
-        </select>
-      </div>
+          <div class="form-row two-col">
+            <div class="input-group">
+              <label>PHONE NUMBER</label>
+              <input type="tel" name="phone" placeholder="+1 555 000 000" required/>
+              <span class="input-line"></span>
+            </div>
+            <div class="input-group">
+              <label>DATE OF BIRTH</label>
+              <input type="date" name="dob" required/>
+              <span class="input-line"></span>
+            </div>
+          </div>
 
-      <div class="input-group checkbox-group">
-        <label class="checkbox-label">
-          <input type="checkbox" id="terms" name="terms" required>
-          <span>I agree to the racing rules, terms & conditions, and liability waiver</span>
-        </label>
-      </div>
+          <div class="form-section-label" style="margin-top: 28px">— RACE DETAILS —</div>
 
-      <div class="form-buttons">
-        <button type="submit" class="submit-btn" id="submitBtn">
-          <span class="btn-text">🏁 REGISTER NOW</span>
-          <span class="btn-effect"></span>
-        </button>
-        <button type="button" class="cancel-btn" id="cancelBtn" style="display: none;">
-          ❌ Cancel Edit
-        </button>
-      </div>
-    </form>
-  </div>
+          <div class="form-row two-col">
+            <div class="input-group">
+              <label>RACE CATEGORY</label>
+              <div class="select-wrapper">
+                <select name="category" required>
+                  <option value="">Select Category</option>
+                  <option value="superbike">Superbike Open</option>
+                  <option value="sportbike">Sport 600cc</option>
+                  <option value="motard">Supermotard</option>
+                  <option value="enduro">Enduro Extreme</option>
+                  <option value="junior">Junior Cup (U21)</option>
+                </select>
+              </div>
+              <span class="input-line"></span>
+            </div>
+            <div class="input-group">
+              <label>RACE NUMBER</label>
+              <input type="number" name="raceNumber" placeholder="e.g. 46" min="1" max="999" required/>
+              <span class="input-line"></span>
+            </div>
+          </div>
 
-  <!-- Dashboard -->
-  <div class="form-container tab-content" id="dashboard">
-    <div class="form-header">
-      <h1>📊 RACER DASHBOARD</h1>
-      <p class="tagline">Manage All Registrations</p>
-    </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label>BIKE MODEL</label>
+              <input type="text" name="bikeModel" placeholder="e.g. Yamaha R1, Ducati Panigale V4" required autocomplete="off"/>
+              <span class="input-line"></span>
+            </div>
+          </div>
 
-    <div class="dashboard-container">
-      <!-- Search Bar -->
-      <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="🔍 Search by name or email..." />
-        <button id="refreshBtn" class="refresh-btn">🔄 Refresh</button>
-      </div>
+          <div class="form-row two-col">
+            <div class="input-group">
+              <label>ENGINE SIZE (CC)</label>
+              <input type="number" name="engineCC" placeholder="e.g. 1000" min="50" max="3000" required/>
+              <span class="input-line"></span>
+            </div>
+            <div class="input-group">
+              <label>RACING EXPERIENCE</label>
+              <div class="select-wrapper">
+                <select name="experience" required>
+                  <option value="">Select Level</option>
+                  <option value="amateur">Amateur (0–2 yrs)</option>
+                  <option value="intermediate">Intermediate (3–5 yrs)</option>
+                  <option value="advanced">Advanced (5–10 yrs)</option>
+                  <option value="pro">Professional (10+ yrs)</option>
+                </select>
+              </div>
+              <span class="input-line"></span>
+            </div>
+          </div>
 
-      <!-- Stats Cards -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-icon">👥</div>
-          <div class="stat-info">
-            <h3 id="totalRacers">0</h3>
-            <p>Total Racers</p>
+          <div class="form-row">
+            <div class="input-group">
+              <label>TEAM NAME <span class="optional">(Optional)</span></label>
+              <input type="text" name="teamName" placeholder="e.g. Thunder Racing Squad" autocomplete="off"/>
+              <span class="input-line"></span>
+            </div>
+          </div>
+
+          <div class="form-section-label" style="margin-top: 28px">— EMERGENCY CONTACT —</div>
+
+          <div class="form-row two-col">
+            <div class="input-group">
+              <label>CONTACT NAME</label>
+              <input type="text" name="emergencyName" placeholder="Jane Doe" required autocomplete="off"/>
+              <span class="input-line"></span>
+            </div>
+            <div class="input-group">
+              <label>CONTACT PHONE</label>
+              <input type="tel" name="emergencyPhone" placeholder="+1 555 111 222" required/>
+              <span class="input-line"></span>
+            </div>
+          </div>
+
+          <div class="form-row checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" name="agree" required/>
+              <span class="checkbox-custom"></span>
+              <span>I agree to the <a href="#">race terms & liability waiver</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="btn-text">REGISTER FOR RACE</span>
+            <span class="btn-icon">🏁</span>
+            <span class="btn-vroom"></span>
+          </button>
+
+        </form>
+
+        <!-- Success State -->
+        <div class="success-overlay" id="successOverlay">
+          <div class="success-inner">
+            <div class="trophy-icon">🏆</div>
+            <h2>YOU'RE REGISTERED!</h2>
+            <p>Get ready to race. Check your email for confirmation.</p>
+            <div class="confetti-strip"></div>
           </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-icon">🏆</div>
-          <div class="stat-info">
-            <h3 id="proRacers">0</h3>
-            <p>Professional</p>
+
+      </div>
+
+      <!-- Side Info Panel -->
+      <aside class="side-panel">
+        <div class="event-card">
+          <div class="event-label">NEXT RACE</div>
+          <div class="event-name">GRAND PRIX THUNDER</div>
+          <div class="event-date">📅 MARCH 15, 2025</div>
+          <div class="event-loc">📍 Monza Circuit, Italy</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" data-target="248">0</div>
+            <div class="stat-label">RIDERS</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-target="5">0</div>
+            <div class="stat-label">CATEGORIES</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-target="32">0</div>
+            <div class="stat-label">NATIONS</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-target="12">0</div>
+            <div class="stat-label">LAPS</div>
           </div>
         </div>
-        <div class="stat-card">
-          <div class="stat-icon">⭐</div>
-          <div class="stat-info">
-            <h3 id="amateurRacers">0</h3>
-            <p>Amateur</p>
-          </div>
+        <div class="track-map">
+          <svg viewBox="0 0 200 140" width="100%">
+            <path d="M20 70 Q20 20 100 20 Q180 20 180 70 Q180 120 100 120 Q20 120 20 70Z"
+              stroke="#ff3c00" stroke-width="3" fill="none" stroke-dasharray="440" stroke-dashoffset="440">
+              <animate attributeName="stroke-dashoffset" from="440" to="0" dur="3s" fill="freeze" begin="1s"/>
+            </path>
+            <path d="M60 70 Q60 45 100 45 Q140 45 140 70 Q140 95 100 95 Q60 95 60 70Z"
+              stroke="#444" stroke-width="1.5" fill="none" stroke-dasharray="200" stroke-dashoffset="200">
+              <animate attributeName="stroke-dashoffset" from="200" to="0" dur="3s" fill="freeze" begin="1.5s"/>
+            </path>
+            <rect x="94" y="17" width="12" height="6" fill="#ff3c00" rx="1"/>
+            <text x="100" y="135" text-anchor="middle" fill="#888" font-size="9" font-family="Rajdhani">MONZA CIRCUIT</text>
+          </svg>
         </div>
-      </div>
-
-      <!-- Registrations Table -->
-      <div class="table-container">
-        <table class="racers-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>Bike</th>
-              <th>Experience</th>
-              <th>Category</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="racersTableBody">
-            <tr>
-              <td colspan="8" class="no-data">No registrations yet. Be the first to register! 🏁</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- Success Message -->
-  <div id="successMessage" class="success-message">
-    <div class="success-content">
-      <div class="checkmark">✓</div>
-      <h2 id="successTitle">Success!</h2>
-      <p id="successText">Operation completed successfully!</p>
-    </div>
-  </div>
-
-  <!-- Confirmation Modal -->
-  <div id="confirmModal" class="modal">
-    <div class="modal-content">
-      <h2>⚠️ Confirm Delete</h2>
-      <p>Are you sure you want to delete this registration?</p>
-      <p class="modal-detail" id="deleteDetail"></p>
-      <div class="modal-buttons">
-        <button class="modal-btn cancel-modal-btn" id="cancelDelete">Cancel</button>
-        <button class="modal-btn delete-modal-btn" id="confirmDelete">Delete</button>
-      </div>
-    </div>
+        <div class="prize-box">
+          <div class="prize-title">🏅 PRIZE POOL</div>
+          <div class="prize-amount">$50,000</div>
+          <div class="prize-desc">Across all categories</div>
+        </div>
+      </aside>
+    </main>
   </div>
 
   <script src="script.js"></script>
